@@ -21,7 +21,7 @@ def testprint() -> None:
     print(sep)
     print()
     for k in groups:
-        forgroupelem(groups[k],lambda l: print(l,end='\n\n'))
+        forlistelem(groups[k],lambda l: print(l,end='\n\n'))
         print(sep)
         print()
 
@@ -46,9 +46,18 @@ def test1() -> None:
     for item, n in count.most_common(5):
         print(item,n)
 
+def testparse() -> None:
+    fp = getpath('logs/l-1-10s.log')
+    logs = readlogs(fp)
+    with open(fp) as f:
+        parsed = parselogs(logs)
+    for i in range(10):
+        print(parsed[i])
+    # forlistelem(parsed,print)
     
 
 if __name__=='__main__':
     # testprint()
     # testwrites()
-    test1()
+    # test1()
+    testparse()

@@ -1,2 +1,3 @@
 *.log
 s.py
+__pycache__
