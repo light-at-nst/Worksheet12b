@@ -49,15 +49,26 @@ def test1() -> None:
 def testparse() -> None:
     fp = getpath('logs/l-1-10s.log')
     logs = readlogs(fp)
-    with open(fp) as f:
-        parsed = parselogs(logs)
+    parsed = parselogs(logs)
     for i in range(10):
         print(parsed[i])
     # forlistelem(parsed,print)
-    
+
+def testfilter() -> None:
+    fp = getpath('logs/l-1-10s.log')
+    logs = readlogs(fp)
+    parsed = parselogs(logs)
+    pid1933 = filterlogs(parsed, 'PID', lambda field: field=='1933')
+    forlistelem(pid1933,print)
+    print()
+    print('Total Parsed   Entries :',len(parsed))
+    print('Total Matching Entries :',len(pid1933))
+    assert all(len(log) == len(FIELDS) for log in parsed)
+
 
 if __name__=='__main__':
     # testprint()
     # testwrites()
     # test1()
-    testparse()
+    # testparse()
+    testfilter()
